@@ -15,8 +15,9 @@
         })();
     </script>
 
-    <link rel="icon" href="/src/images/favicon.png" sizes="any">
-    <link rel="apple-touch-icon" href="/src/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/src/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/src/images/icon-192.png">
+    <link rel="apple-touch-icon" href="/src/images/apple-touch-icon.png">
     <meta name="theme-color" content="#f7f7f9" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#070708" media="(prefers-color-scheme: dark)">
 
@@ -25,16 +26,17 @@
     <meta property="og:description" content="Drake Thorne is a senior platform engineer working across networks, infrastructure and automation.">
     <meta property="og:url" content="https://drakethorne.com">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://drakethorne.com/src/images/IMG_6562.jpg">
-    <meta name="twitter:image" content="https://drakethorne.com/src/images/IMG_6562.jpg">
+    <meta property="og:image" content="https://drakethorne.com/src/images/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:image" content="https://drakethorne.com/src/images/og-card.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Drake Thorne — Senior Platform Engineer">
     <meta name="twitter:description" content="Drake Thorne is a senior platform engineer working across networks, infrastructure and automation.">
     <meta name="google-site-verification" content="jUsBLNMOKr6mCo3YHFo3ShooBZ_VZwsmLevdWnRwPqk" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="preload" href="/src/fonts/newsreader-normal-400-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/src/fonts/ibm-plex-sans-normal-400-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="src/css/styles.css">
 </head>
 
@@ -71,7 +73,7 @@
                     </div>
                 </div>
                 <figure class="hero-photo">
-                    <img src="src/images/IMG_6562.jpg" alt="Drake Thorne standing on coastal rocks with the ocean behind" width="1536" height="2048">
+                    <span class="photo-clip"><img src="src/images/IMG_6562.jpg" alt="Drake Thorne standing on coastal rocks with the ocean behind" width="1536" height="2048"></span>
                 </figure>
             </section>
 
@@ -95,8 +97,8 @@
                 <div class="row-body">
                     <p>I&rsquo;m a <strong>Senior Platform Engineer</strong> at <strong>Nine Entertainment</strong>,
                         where I look after automation across our network and infrastructure platforms.</p>
-                    <p>The part I enjoy most is where infrastructure and automation meet; using DevOps
-                        practices to make networks and systems simpler, more repeatable, and easier to change.</p>
+                    <p>The part I enjoy most is where infrastructure and automation meet: using DevOps
+                        practices to make networks and systems simpler, more repeatable and easier to change.</p>
                 </div>
             </section>
 
