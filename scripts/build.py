@@ -14,6 +14,12 @@ ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().pare
 
 SITE = "https://drakethorne.com"
 OG_IMAGE = SITE + "/src/images/og-card.png"  # re-render from scripts/og-card.html
+CONTACT_EMAIL = "contact@drakethorne.com"
+
+# Contact form provider. Paste your Web3Forms access key here (from
+# https://web3forms.com) and rebuild to switch the form over. The key is meant
+# to be public, so it's fine in the HTML. Left empty, the form uses FormSubmit.
+WEB3FORMS_KEY = "80cbadfb-6112-45a7-960c-d12bc4d02698"
 
 POSTS = [
     dict(slug="graceful-traffic-draining-in-evpn-vxlan-fabrics", cat="networking",
@@ -197,8 +203,8 @@ index = head("Drake Thorne — Senior Platform Engineer",
                 <div class="row-body">
                     <p>I&rsquo;m a <strong>Senior Platform Engineer</strong> at <strong>Nine Entertainment</strong>,
                         where I look after automation across our network and infrastructure platforms.</p>
-                    <p>The part I enjoy most is where infrastructure and automation meet: using DevOps
-                        practices to make networks and systems simpler, more repeatable and easier to change.</p>
+                    <p>The part I enjoy most is where infrastructure and automation meet; using DevOps
+                        practices to make networks and systems simpler, more repeatable, and easier to change.</p>
                 </div>
             </section>
 
@@ -208,20 +214,20 @@ index = head("Drake Thorne — Senior Platform Engineer",
                     <div>
                         <h3>Networking</h3>
                         <ul>
-                            <li>Cisco<span>IOS, NX-OS</span></li>
+                            <li>Cisco<span>IOS, NX-OS, NDFC</span></li>
                             <li>Juniper<span>Junos, EVO, Mist</span></li>
                             <li>BGP &amp; OSPF</li>
-                            <li>EVPN-VXLAN<span>ESI-LAG, eBGP</span></li>
-                            <li>Multicast<span>IGMPv2, IGMPv3</span></li>
+                            <li>EVPN-VXLAN</li>
+                            <li>Multicast</li>
                             <li>Fortinet</li>
                         </ul>
                     </div>
                     <div>
                         <h3>DevOps</h3>
                         <ul>
-                            <li>Ansible</li>
-                            <li>Terraform</li>
-                            <li>Kubernetes</li>
+                            <li>Ansible<span>AWX, NetBox</span></li>
+                            <li>Terraform<span>OpenTofu</span></li>
+                            <li>Kubernetes<span>EKS</span></li>
                             <li>AWS</li>
                             <li>GitHub Actions</li>
                         </ul>
@@ -294,21 +300,34 @@ echo "Hello World"</code></pre>
 """ + footer("../src/js/script.js")
 
 # ---------- contact.html ----------
-contact = head("Contact — Drake Thorne",
-               "Get in touch with Drake Thorne.",
-               "https://drakethorne.com/contact", "src/css/styles.css") + header("contact") + """
-        <main class="narrow">
-            <section class="page-head">
-                <h1>Get in touch</h1>
-                <p class="lede">Projects, opportunities, or something you're building. I read everything
-                    and reply to most of it.</p>
-            </section>
+def contact_form():
+    """Form markup for whichever provider is configured.
 
-            <div class="contact-grid">
-                <form class="form" action="https://formsubmit.co/contact@drakethorne.com" method="POST">
-                    <input type="hidden" name="_subject" value="New message from drakethorne.com">
+    Without JavaScript the form posts straight to the provider, which redirects
+    to /thanks. With JavaScript (src/js/contact.js) it sends in the background
+    with a timeout, and on failure shows the visitor a mailto fallback instead of
+    a provider error page.
+    """
+    subject = "New message from drakethorne.com"
+    if WEB3FORMS_KEY:
+        endpoint = "https://api.web3forms.com/submit"
+        hidden = f"""
+                    <input type="hidden" name="access_key" value="{e(WEB3FORMS_KEY)}">
+                    <input type="hidden" name="subject" value="{subject}">
+                    <input type="hidden" name="from_name" value="drakethorne.com">
+                    <input type="hidden" name="redirect" value="{SITE}/thanks">
+                    <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">"""
+        attrs = f'action="{endpoint}" method="POST" data-provider="web3forms" data-endpoint="{endpoint}"'
+    else:
+        attrs = (f'action="https://formsubmit.co/{CONTACT_EMAIL}" method="POST" data-provider="formsubmit" '
+                 f'data-endpoint="https://formsubmit.co/ajax/{CONTACT_EMAIL}"')
+        hidden = f"""
+                    <input type="hidden" name="_subject" value="{subject}">
                     <input type="hidden" name="_captcha" value="true">
-                    <input type="hidden" name="_next" value="https://drakethorne.com/thanks">
+                    <input type="hidden" name="_next" value="{SITE}/thanks">
+                    <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">"""
+    return f"""
+                <form class="form" id="contact-form" {attrs} data-email="{CONTACT_EMAIL}">{hidden}
 
                     <div class="field">
                         <label class="label" for="name">Name</label>
@@ -323,18 +342,33 @@ contact = head("Contact — Drake Thorne",
                         <textarea id="message" name="message" rows="7" required></textarea>
                     </div>
                     <button type="submit" class="button">Send message <span aria-hidden="true">&rarr;</span></button>
-                </form>
+                    <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+                </form>"""
+
+
+contact = head("Contact — Drake Thorne",
+               "Get in touch with Drake Thorne.",
+               SITE + "/contact", "src/css/styles.css") + header("contact") + f"""
+        <main class="narrow">
+            <section class="page-head">
+                <h1>Get in touch</h1>
+                <p class="lede">Projects, opportunities, or something you're building. I read everything
+                    and reply to most of it.</p>
+            </section>
+
+            <div class="contact-grid">{contact_form()}
 
                 <aside>
                     <h2 class="label">Or directly</h2>
                     <ul class="aside-list">
-                        <li><a href="mailto:contact@drakethorne.com">contact@drakethorne.com</a></li>
+                        <li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li>
                         <li><a href="https://linkedin.com/in/drakethorne" rel="noopener noreferrer">LinkedIn</a></li>
                     </ul>
                 </aside>
             </div>
         </main>
-""" + footer("src/js/script.js")
+""" + footer("src/js/script.js").replace('<script src="src/js/script.js"></script>',
+                                     '<script src="src/js/script.js"></script>\n    <script src="src/js/contact.js"></script>')
 
 # ---------- thanks.html ----------
 thanks = head("Message sent — Drake Thorne",

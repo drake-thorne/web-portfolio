@@ -909,6 +909,29 @@ a:hover {
     color: var(--paper);
 }
 
+.button:disabled {
+    cursor: progress;
+    opacity: 0.6;
+}
+
+.button:disabled:hover {
+    background: var(--ink);
+}
+
+.form-status {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-left: 2px solid var(--accent);
+    background: var(--paper-2);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.form-status a {
+    text-decoration-color: var(--accent);
+}
+
 .aside-list {
     margin: 0.75rem 0 0;
     padding: 0;
@@ -1045,4 +1068,8 @@ a:hover {
         transition: none !important;
         animation: none !important;
     }
+}
+
+.page-head .button {
+    margin-top: 2rem;
 }

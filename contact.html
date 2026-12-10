@@ -67,10 +67,12 @@
             </section>
 
             <div class="contact-grid">
-                <form class="form" action="https://formsubmit.co/contact@drakethorne.com" method="POST">
-                    <input type="hidden" name="_subject" value="New message from drakethorne.com">
-                    <input type="hidden" name="_captcha" value="true">
-                    <input type="hidden" name="_next" value="https://drakethorne.com/thanks">
+                <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-provider="web3forms" data-endpoint="https://api.web3forms.com/submit" data-email="contact@drakethorne.com">
+                    <input type="hidden" name="access_key" value="80cbadfb-6112-45a7-960c-d12bc4d02698">
+                    <input type="hidden" name="subject" value="New message from drakethorne.com">
+                    <input type="hidden" name="from_name" value="drakethorne.com">
+                    <input type="hidden" name="redirect" value="https://drakethorne.com/thanks">
+                    <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                     <div class="field">
                         <label class="label" for="name">Name</label>
@@ -85,6 +87,7 @@
                         <textarea id="message" name="message" rows="7" required></textarea>
                     </div>
                     <button type="submit" class="button">Send message <span aria-hidden="true">&rarr;</span></button>
+                    <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
                 </form>
 
                 <aside>
@@ -109,6 +112,7 @@
     </div>
 
     <script src="src/js/script.js"></script>
+    <script src="src/js/contact.js"></script>
 </body>
 
 </html>
